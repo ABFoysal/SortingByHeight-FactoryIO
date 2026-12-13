@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Height sorting | Offline replay</title>
+<style>
+body{background:#e4edf1;color:#102d44;font:17px system-ui;margin:5vw auto;padding:0 3vw;max-width:960px}
+main{background:white;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px #15375112}
+svg{width:100%;height:auto;display:block}
+section{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 25px}
+button{background:#087f76;color:white;border:none;padding:11px 20px;border-radius:8px;font:inherit;cursor:pointer}
+input{flex:1;accent-color:#087f76}strong{font-size:22px}small{display:block;padding:16px 0}
+</style><main><svg xmlns="http://www.w3.org/2000/svg" width="960" height="438" viewBox="0 0 960 438" font-family="Arial,sans-serif">
+<rect width="960" height="438" fill="#f5f8fa"/>
+<text x="35" y="42" font-size="26" fill="#102d44" text-anchor="start">Height sorting</text>
+<text x="925" y="40" font-size="15" fill="#087f76" text-anchor="end">OFFLINE SIMULATION    /    50 ms scans</text>
+<rect x="35" y="68" width="185" height="54" rx="7" fill="#102d44"/>
+<text x="127" y="101" font-size="18" fill="white" text-anchor="middle">Infeed</text>
+<polyline points="227,95 260,95 252,88 260,95 252,102" fill="none" stroke="#087f76" stroke-width="3"/>
+<rect x="270" y="68" width="185" height="54" rx="7" fill="#102d44"/>
+<text x="362" y="101" font-size="18" fill="white" text-anchor="middle">Height beams</text>
+<polyline points="462,95 495,95 487,88 495,95 487,102" fill="none" stroke="#087f76" stroke-width="3"/>
+<rect x="505" y="68" width="185" height="54" rx="7" fill="#102d44"/>
+<text x="597" y="101" font-size="18" fill="white" text-anchor="middle">Chain transfer</text>
+<polyline points="697,95 730,95 722,88 730,95 722,102" fill="none" stroke="#087f76" stroke-width="3"/>
+<rect x="740" y="68" width="185" height="54" rx="7" fill="#102d44"/>
+<text x="832" y="101" font-size="18" fill="white" text-anchor="middle">Left or right exit</text>
+<text x="35" y="165" font-size="19" fill="#102d44" text-anchor="start">Actuator commands</text>
+<rect x="145.0" y="185" width="1" height="176" rx="0" fill="#d0dfe5"/>
+<text x="145.0" y="388" font-size="15" fill="#102d44" text-anchor="middle">0.00</text>
+<rect x="299.0" y="185" width="1" height="176" rx="0" fill="#d0dfe5"/>
+<text x="299.0" y="388" font-size="15" fill="#102d44" text-anchor="middle">1.68</text>
+<rect x="453.0" y="185" width="1" height="176" rx="0" fill="#d0dfe5"/>
+<text x="453.0" y="388" font-size="15" fill="#102d44" text-anchor="middle">3.36</text>
+<rect x="607.0" y="185" width="1" height="176" rx="0" fill="#d0dfe5"/>
+<text x="607.0" y="388" font-size="15" fill="#102d44" text-anchor="middle">5.04</text>
+<rect x="761.0" y="185" width="1" height="176" rx="0" fill="#d0dfe5"/>
+<text x="761.0" y="388" font-size="15" fill="#102d44" text-anchor="middle">6.72</text>
+<rect x="915.0" y="185" width="1" height="176" rx="0" fill="#d0dfe5"/>
+<text x="915.0" y="388" font-size="15" fill="#102d44" text-anchor="middle">8.40</text>
+<text x="915" y="418" font-size="15" fill="#102d44" text-anchor="end">Time / s</text>
+<text x="36" y="219" font-size="17" fill="#087f76" text-anchor="start">Infeed</text>
+<rect x="145" y="198" width="770" height="28" rx="0" fill="#e6edf2"/>
+<rect x="145.0" y="198" width="59.58000000000001" height="28" rx="2" fill="#087f76"/>
+<rect x="273.33" y="198" width="59.59000000000003" height="28" rx="2" fill="#087f76"/>
+<rect x="401.67" y="198" width="59.579999999999984" height="28" rx="2" fill="#087f76"/>
+<rect x="530.0" y="198" width="59.58000000000004" height="28" rx="2" fill="#087f76"/>
+<rect x="658.33" y="198" width="59.58999999999992" height="28" rx="2" fill="#087f76"/>
+<rect x="786.67" y="198" width="59.58000000000004" height="28" rx="2" fill="#087f76"/>
+<text x="36" y="274" font-size="17" fill="#ad5419" text-anchor="start">Left</text>
+<rect x="145" y="253" width="770" height="28" rx="0" fill="#e6edf2"/>
+<rect x="218.33" y="253" width="50.41999999999999" height="28" rx="2" fill="#ad5419"/>
+<rect x="603.33" y="253" width="50.41999999999996" height="28" rx="2" fill="#ad5419"/>
+<rect x="860.0" y="253" width="50.41999999999996" height="28" rx="2" fill="#ad5419"/>
+<text x="36" y="329" font-size="17" fill="#2863aa" text-anchor="start">Right</text>
+<rect x="145" y="308" width="770" height="28" rx="0" fill="#e6edf2"/>
+<rect x="346.67" y="308" width="50.40999999999997" height="28" rx="2" fill="#2863aa"/>
+<rect x="475.0" y="308" width="50.41999999999996" height="28" rx="2" fill="#2863aa"/>
+<rect x="731.67" y="308" width="50.41000000000008" height="28" rx="2" fill="#2863aa"/>
+<rect id="cursor" x="145" y="180" width="2" height="184" fill="#102d44"/></svg>
+<section><strong id="clock"></strong><strong id="mode"></strong><span id="meters"></span></section>
+<section><button id="play">Play</button><input aria-label="Scan" type="range" id="scan" min="0" value="0"><button id="next">Step</button><button id="reset">Restart</button></section></main>
+<small>Synthetic scan replay · Scrub the timeline or step one scan at a time. No connection to machinery.</small>
+<script>
+const rows=[["0.0", "Feed", "Left 0   /   Right 0"], ["0.05", "Feed", "Left 0   /   Right 0"], ["0.1", "Feed", "Left 0   /   Right 0"], ["0.15", "Feed", "Left 0   /   Right 0"], ["0.2", "Feed", "Left 0   /   Right 0"], ["0.25", "Feed", "Left 0   /   Right 0"], ["0.3", "Feed", "Left 0   /   Right 0"], ["0.35", "Feed", "Left 0   /   Right 0"], ["0.4", "Feed", "Left 0   /   Right 0"], ["0.45", "Feed", "Left 0   /   Right 0"], ["0.5", "Feed", "Left 0   /   Right 0"], ["0.55", "Feed", "Left 0   /   Right 0"], ["0.6", "Feed", "Left 0   /   Right 0"], ["0.65", "Sample", "Left 0   /   Right 0"], ["0.7", "Sample", "Left 0   /   Right 0"], ["0.75", "Sample", "Left 0   /   Right 0"], ["0.8", "Short / left", "Left 0   /   Right 0"], ["0.85", "Short / left", "Left 0   /   Right 0"], ["0.9", "Short / left", "Left 0   /   Right 0"], ["0.95", "Short / left", "Left 0   /   Right 0"], ["1.0", "Short / left", "Left 0   /   Right 0"], ["1.05", "Short / left", "Left 0   /   Right 0"], ["1.1", "Short / left", "Left 0   /   Right 0"], ["1.15", "Short / left", "Left 0   /   Right 0"], ["1.2", "Short / left", "Left 0   /   Right 0"], ["1.25", "Short / left", "Left 0   /   Right 0"], ["1.3", "Short / left", "Left 0   /   Right 0"], ["1.35", "Clear", "Left 1   /   Right 0"], ["1.4", "Feed", "Left 1   /   Right 0"], ["1.45", "Feed", "Left 1   /   Right 0"], ["1.5", "Feed", "Left 1   /   Right 0"], ["1.55", "Feed", "Left 1   /   Right 0"], ["1.6", "Feed", "Left 1   /   Right 0"], ["1.65", "Feed", "Left 1   /   Right 0"], ["1.7", "Feed", "Left 1   /   Right 0"], ["1.75", "Feed", "Left 1   /   Right 0"], ["1.8", "Feed", "Left 1   /   Right 0"], ["1.85", "Feed", "Left 1   /   Right 0"], ["1.9", "Feed", "Left 1   /   Right 0"], ["1.95", "Feed", "Left 1   /   Right 0"], ["2.0", "Feed", "Left 1   /   Right 0"], ["2.05", "Sample", "Left 1   /   Right 0"], ["2.1", "Sample", "Left 1   /   Right 0"], ["2.15", "Sample", "Left 1   /   Right 0"], ["2.2", "Tall / right", "Left 1   /   Right 0"], ["2.25", "Tall / right", "Left 1   /   Right 0"], ["2.3", "Tall / right", "Left 1   /   Right 0"], ["2.35", "Tall / right", "Left 1   /   Right 0"], ["2.4", "Tall / right", "Left 1   /   Right 0"], ["2.45", "Tall / right", "Left 1   /   Right 0"], ["2.5", "Tall / right", "Left 1   /   Right 0"], ["2.55", "Tall / right", "Left 1   /   Right 0"], ["2.6", "Tall / right", "Left 1   /   Right 0"], ["2.65", "Tall / right", "Left 1   /   Right 0"], ["2.7", "Tall / right", "Left 1   /   Right 0"], ["2.75", "Clear", "Left 1   /   Right 1"], ["2.8", "Feed", "Left 1   /   Right 1"], ["2.85", "Feed", "Left 1   /   Right 1"], ["2.9", "Feed", "Left 1   /   Right 1"], ["2.95", "Feed", "Left 1   /   Right 1"], ["3.0", "Feed", "Left 1   /   Right 1"], ["3.05", "Feed", "Left 1   /   Right 1"], ["3.1", "Feed", "Left 1   /   Right 1"], ["3.15", "Feed", "Left 1   /   Right 1"], ["3.2", "Feed", "Left 1   /   Right 1"], ["3.25", "Feed", "Left 1   /   Right 1"], ["3.3", "Feed", "Left 1   /   Right 1"], ["3.35", "Feed", "Left 1   /   Right 1"], ["3.4", "Feed", "Left 1   /   Right 1"], ["3.45", "Sample", "Left 1   /   Right 1"], ["3.5", "Sample", "Left 1   /   Right 1"], ["3.55", "Sample", "Left 1   /   Right 1"], ["3.6", "Tall / right", "Left 1   /   Right 1"], ["3.65", "Tall / right", "Left 1   /   Right 1"], ["3.7", "Tall / right", "Left 1   /   Right 1"], ["3.75", "Tall / right", "Left 1   /   Right 1"], ["3.8", "Tall / right", "Left 1   /   Right 1"], ["3.85", "Tall / right", "Left 1   /   Right 1"], ["3.9", "Tall / right", "Left 1   /   Right 1"], ["3.95", "Tall / right", "Left 1   /   Right 1"], ["4.0", "Tall / right", "Left 1   /   Right 1"], ["4.05", "Tall / right", "Left 1   /   Right 1"], ["4.1", "Tall / right", "Left 1   /   Right 1"], ["4.15", "Clear", "Left 1   /   Right 2"], ["4.2", "Feed", "Left 1   /   Right 2"], ["4.25", "Feed", "Left 1   /   Right 2"], ["4.3", "Feed", "Left 1   /   Right 2"], ["4.35", "Feed", "Left 1   /   Right 2"], ["4.4", "Feed", "Left 1   /   Right 2"], ["4.45", "Feed", "Left 1   /   Right 2"], ["4.5", "Feed", "Left 1   /   Right 2"], ["4.55", "Feed", "Left 1   /   Right 2"], ["4.6", "Feed", "Left 1   /   Right 2"], ["4.65", "Feed", "Left 1   /   Right 2"], ["4.7", "Feed", "Left 1   /   Right 2"], ["4.75", "Feed", "Left 1   /   Right 2"], ["4.8", "Feed", "Left 1   /   Right 2"], ["4.85", "Sample", "Left 1   /   Right 2"], ["4.9", "Sample", "Left 1   /   Right 2"], ["4.95", "Sample", "Left 1   /   Right 2"], ["5.0", "Short / left", "Left 1   /   Right 2"], ["5.05", "Short / left", "Left 1   /   Right 2"], ["5.1", "Short / left", "Left 1   /   Right 2"], ["5.15", "Short / left", "Left 1   /   Right 2"], ["5.2", "Short / left", "Left 1   /   Right 2"], ["5.25", "Short / left", "Left 1   /   Right 2"], ["5.3", "Short / left", "Left 1   /   Right 2"], ["5.35", "Short / left", "Left 1   /   Right 2"], ["5.4", "Short / left", "Left 1   /   Right 2"], ["5.45", "Short / left", "Left 1   /   Right 2"], ["5.5", "Short / left", "Left 1   /   Right 2"], ["5.55", "Clear", "Left 2   /   Right 2"], ["5.6", "Feed", "Left 2   /   Right 2"], ["5.65", "Feed", "Left 2   /   Right 2"], ["5.7", "Feed", "Left 2   /   Right 2"], ["5.75", "Feed", "Left 2   /   Right 2"], ["5.8", "Feed", "Left 2   /   Right 2"], ["5.85", "Feed", "Left 2   /   Right 2"], ["5.9", "Feed", "Left 2   /   Right 2"], ["5.95", "Feed", "Left 2   /   Right 2"], ["6.0", "Feed", "Left 2   /   Right 2"], ["6.05", "Feed", "Left 2   /   Right 2"], ["6.1", "Feed", "Left 2   /   Right 2"], ["6.15", "Feed", "Left 2   /   Right 2"], ["6.2", "Feed", "Left 2   /   Right 2"], ["6.25", "Sample", "Left 2   /   Right 2"], ["6.3", "Sample", "Left 2   /   Right 2"], ["6.35", "Sample", "Left 2   /   Right 2"], ["6.4", "Tall / right", "Left 2   /   Right 2"], ["6.45", "Tall / right", "Left 2   /   Right 2"], ["6.5", "Tall / right", "Left 2   /   Right 2"], ["6.55", "Tall / right", "Left 2   /   Right 2"], ["6.6", "Tall / right", "Left 2   /   Right 2"], ["6.65", "Tall / right", "Left 2   /   Right 2"], ["6.7", "Tall / right", "Left 2   /   Right 2"], ["6.75", "Tall / right", "Left 2   /   Right 2"], ["6.8", "Tall / right", "Left 2   /   Right 2"], ["6.85", "Tall / right", "Left 2   /   Right 2"], ["6.9", "Tall / right", "Left 2   /   Right 2"], ["6.95", "Clear", "Left 2   /   Right 3"], ["7.0", "Feed", "Left 2   /   Right 3"], ["7.05", "Feed", "Left 2   /   Right 3"], ["7.1", "Feed", "Left 2   /   Right 3"], ["7.15", "Feed", "Left 2   /   Right 3"], ["7.2", "Feed", "Left 2   /   Right 3"], ["7.25", "Feed", "Left 2   /   Right 3"], ["7.3", "Feed", "Left 2   /   Right 3"], ["7.35", "Feed", "Left 2   /   Right 3"], ["7.4", "Feed", "Left 2   /   Right 3"], ["7.45", "Feed", "Left 2   /   Right 3"], ["7.5", "Feed", "Left 2   /   Right 3"], ["7.55", "Feed", "Left 2   /   Right 3"], ["7.6", "Feed", "Left 2   /   Right 3"], ["7.65", "Sample", "Left 2   /   Right 3"], ["7.7", "Sample", "Left 2   /   Right 3"], ["7.75", "Sample", "Left 2   /   Right 3"], ["7.8", "Short / left", "Left 2   /   Right 3"], ["7.85", "Short / left", "Left 2   /   Right 3"], ["7.9", "Short / left", "Left 2   /   Right 3"], ["7.95", "Short / left", "Left 2   /   Right 3"], ["8.0", "Short / left", "Left 2   /   Right 3"], ["8.05", "Short / left", "Left 2   /   Right 3"], ["8.1", "Short / left", "Left 2   /   Right 3"], ["8.15", "Short / left", "Left 2   /   Right 3"], ["8.2", "Short / left", "Left 2   /   Right 3"], ["8.25", "Short / left", "Left 2   /   Right 3"], ["8.3", "Short / left", "Left 2   /   Right 3"], ["8.35", "Clear", "Left 3   /   Right 3"], ["8.4", "Feed", "Left 3   /   Right 3"]];
+const get=id=>document.getElementById(id);
+const slider=get('scan'),play=get('play');
+slider.max=rows.length-1;
+let timer=null;
+function pause(){clearInterval(timer);timer=null;play.textContent='Play'}
+function draw(k){
+  slider.value=k;
+  get('clock').textContent=Number(rows[k][0]).toFixed(2)+' s';
+  get('mode').textContent=rows[k][1];
+  get('meters').textContent=rows[k][2];
+  get('cursor').setAttribute('x',145+770*k/(rows.length-1));
+  if(k===rows.length-1)pause();
+}
+function advance(){draw(Math.min(rows.length-1,Number(slider.value)+1))}
+slider.oninput=()=>{pause();draw(Number(slider.value))};
+get('next').onclick=()=>{pause();advance()};
+get('reset').onclick=()=>{pause();draw(0)};
+play.onclick=()=>{if(timer!==null){pause();return}
+ if(Number(slider.value)===rows.length-1)draw(0);
+ play.textContent='Pause';timer=setInterval(advance,50)};
+draw(0);
+</script></html>
